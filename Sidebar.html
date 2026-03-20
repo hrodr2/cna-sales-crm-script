@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        padding: 15px;
+        background-color: #f8f9fa;
+        color: #333;
+        margin: 0;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #495057;
+      }
+      input[type="text"],
+      input[type="date"],
+      input[type="tel"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 14px;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+      }
+      input[type="text"]:focus,
+      input[type="date"]:focus,
+      input[type="tel"]:focus,
+      input[type="number"]:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #80bdff;
+        outline: 0;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+      }
+      textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+      button {
+        background-color: #007bff;
+        color: white;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        transition: background-color 0.2s ease-in-out;
+        width: 100%;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      button:disabled {
+        background-color: #cccccc;
+        cursor: not-allowed;
+      }
+      .hidden {
+        display: none;
+      }
+      #statusMessage {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 14px;
+        text-align: center;
+      }
+      .success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      .error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      .info {
+        background-color: #e2e3e5;
+        color: #383d41;
+        border: 1px solid #d6d8db;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-group">
+      <label for="data">Data:</label>
+      <input type="date" id="data" name="data">
+    </div>
+
+    <div class="form-group">
+      <label for="status">Status:</label>
+      <select id="status" name="status">
+        <option value="Em negociação" selected>Em negociação</option>
+        <option value="Matriculou">Matriculou</option>
+        <option value="Não matriculou">Não matriculou</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="nomeCompleto">Nome Completo:</label>
+      <input type="text" id="nomeCompleto" name="nomeCompleto" required>
+    </div>
+
+    <div class="form-group">
+      <label for="telefone">Telefone:</label>
+      <input type="tel" id="telefone" name="telefone" placeholder="(XX) XXXXX-XXXX" required>
+    </div>
+
+    <div class="form-group">
+      <label for="idade">Idade:</label>
+      <input type="number" id="idade" name="idade" min="0">
+    </div>
+
+    <div class="form-group">
+      <label for="anoEscolar">Ano Escolar:</label>
+      <select id="anoEscolar" name="anoEscolar">
+        <option value="" selected>Escolher</option>
+        <option value="Educação Infantil">Educação Infantil</option>
+        <option value="1º Fundamental">1º Fundamental</option>
+        <option value="2º Fundamental">2º Fundamental</option>
+        <option value="3º Fundamental">3º Fundamental</option>
+        <option value="4º Fundamental">4º Fundamental</option>
+        <option value="5º Fundamental">5º Fundamental</option>
+        <option value="6º Fundamental">6º Fundamental</option>
+        <option value="7º Fundamental">7º Fundamental</option>
+        <option value="8º Fundamental ou superior">8º Fundamental ou superior</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="consultor">Consultor:</label>
+      <input type="text" id="consultor" name="consultor">
+    </div>
+
+    <div class="form-group">
+      <label for="atendente">Atendente:</label>
+      <input type="text" id="atendente" name="atendente">
+    </div>
+
+    <div class="form-group">
+      <label for="tipoAtendimento">Tipo de Atendimento:</label>
+      <select id="tipoAtendimento" name="tipoAtendimento" onchange="toggleVoucherField()">
+        <option value="" selected>Escolher</option>
+        <option value="Ação Comercial">Ação Comercial</option>
+        <option value="Box">Box</option>
+        <option value="Central">Central</option>
+        <option value="Embaixadores">Embaixadores</option>
+        <option value="Indicação">Indicação</option>
+        <option value="Influenciadores">Influenciadores</option>
+        <option value="Instagram">Instagram</option>
+        <option value="Pessoal">Pessoal</option>
+        <option value="Retorno Ação">Retorno Ação</option>
+        <option value="Retorno Box">Retorno Box</option>
+        <option value="Retorno Central">Retorno Central</option>
+        <option value="Retorno Instagram">Retorno Instagram</option>
+        <option value="Retorno Pessoal">Retorno Pessoal</option>
+        <option value="Retorno Telefônico">Retorno Telefônico</option>
+        <option value="Retorno Whatsapp">Retorno Whatsapp</option>
+        <option value="Telefônico">Telefônico</option>
+        <option value="Whatsapp">Whatsapp</option>
+      </select>
+    </div>
+
+    <div id="voucherField" class="form-group hidden">
+      <label id="voucherLabel" for="voucherInput">Voucher:</label>
+      <input type="text" id="voucherInput" name="voucherInput">
+    </div>
+
+    <div class="form-group">
+      <label for="observacao">Observação:</label>
+      <textarea id="observacao" name="observacao" rows="3"></textarea>
+    </div>
+
+    <button onclick="submitForm()" id="submitButton">Cadastrar Atendimento</button>
+    <div id="statusMessage"></div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', (event) => {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        const dataInput = document.getElementById('data');
+        if(dataInput) {
+            dataInput.value = `${year}-${month}-${day}`;
+        }
+        document.getElementById('idade').value = '';
+        document.getElementById('anoEscolar').value = '';
+        document.getElementById('tipoAtendimento').value = '';
+        document.getElementById('status').value = 'Em negociação';
+        toggleVoucherField();
+      });
+
+      function toggleVoucherField() {
+        const tipoAtendimento = document.getElementById('tipoAtendimento').value;
+        const voucherField = document.getElementById('voucherField');
+        const voucherInput = document.getElementById('voucherInput');
+        const voucherLabel = document.getElementById('voucherLabel');
+
+        const tiposComVoucher = ['Embaixadores', 'Indicação', 'Influenciadores'];
+        const tiposComAcao = ['Ação Comercial', 'Retorno Ação'];
+
+        if (tiposComVoucher.includes(tipoAtendimento)) {
+          voucherLabel.textContent = 'Voucher:';
+          voucherField.classList.remove('hidden');
+          voucherInput.required = true;
+        } else if (tiposComAcao.includes(tipoAtendimento)) {
+          voucherLabel.textContent = 'Qual foi a ação?:';
+          voucherField.classList.remove('hidden');
+          voucherInput.required = true;
+        } else {
+          voucherField.classList.add('hidden');
+          voucherInput.required = false;
+          voucherInput.value = '';
+        }
+      }
+
+      function submitForm() {
+        const form = {
+          data: document.getElementById('data').value,
+          status: document.getElementById('status').value,
+          nomeCompleto: document.getElementById('nomeCompleto').value,
+          telefone: document.getElementById('telefone').value,
+          idade: document.getElementById('idade').value,
+          anoEscolar: document.getElementById('anoEscolar').value,
+          consultor: document.getElementById('consultor').value,
+          atendente: document.getElementById('atendente').value,
+          tipoAtendimento: document.getElementById('tipoAtendimento').value,
+          voucher: document.getElementById('voucherInput').value,
+          observacao: document.getElementById('observacao').value
+        };
+
+        if (!form.nomeCompleto || !form.telefone) {
+            let missingFields = [];
+            if (!form.nomeCompleto) missingFields.push("Nome Completo");
+            if (!form.telefone) missingFields.push("Telefone");
+            displayMessage(`Por favor, preencha os seguintes campos obrigatórios: ${missingFields.join(', ')}.`, "error");
+            return;
+        }
+
+        const voucherInput = document.getElementById('voucherInput');
+        if (!document.getElementById('voucherField').classList.contains('hidden') && voucherInput.required && !form.voucher) {
+            const labelText = document.getElementById('voucherLabel').textContent;
+            displayMessage(`O campo "${labelText.replace(':', '')}" é obrigatório.`, "error");
+            return;
+        }
+
+        document.getElementById('submitButton').disabled = true;
+        displayMessage("Cadastrando...", "info");
+
+        google.script.run
+          .withSuccessHandler(response => {
+            displayMessage(response, "success");
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            document.getElementById('data').value = `${year}-${month}-${day}`;
+            document.getElementById('status').value = 'Em negociação';
+            document.getElementById('nomeCompleto').value = '';
+            document.getElementById('telefone').value = '';
+            document.getElementById('idade').value = '';
+            document.getElementById('anoEscolar').value = '';
+            document.getElementById('consultor').value = '';
+            document.getElementById('atendente').value = '';
+            document.getElementById('tipoAtendimento').value = '';
+            document.getElementById('voucherInput').value = '';
+            document.getElementById('observacao').value = '';
+            toggleVoucherField();
+            document.getElementById('submitButton').disabled = false;
+          })
+          .withFailureHandler(error => {
+            displayMessage("Erro: " + error.message, "error");
+            document.getElementById('submitButton').disabled = false;
+          })
+          .processFormData(form);
+      }
+
+      function displayMessage(message, type) {
+        const statusMessage = document.getElementById('statusMessage');
+        statusMessage.textContent = message;
+        statusMessage.className = '';
+        statusMessage.classList.add(type);
+        setTimeout(() => {
+            if (statusMessage.textContent === message) {
+                statusMessage.textContent = '';
+                statusMessage.className = '';
+            }
+        }, 7000);
+      }
+    </script>
+  </body>
+</html>
